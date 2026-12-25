@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: validify
+    runtime: node
+    plan: free
+    buildCommand: bun install --frozen-lockfile && bun run build
+    startCommand: NODE_ENV=production node server.ts
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://validator-x.onrender.com

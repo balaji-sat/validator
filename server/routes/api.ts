@@ -34,6 +34,14 @@ export const apiRouter = Router();
 // Moderate rate limiting across API routes (180 requests / minute per IP)
 apiRouter.use(createRateLimiter({ windowMs: 60_000, max: 180 }));
 
+apiRouter.get('/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    service: 'validify-api',
+    timestamp: new Date().toISOString(),
+  });
+});
+
 const emailValidateSchema = z.object({
   email: z.string().max(400),
   saveToHistory: z.boolean().optional(),
