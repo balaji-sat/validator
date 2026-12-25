@@ -1,0 +1,6 @@
+{
+  "name": "VALIDIFY",
+  "description": "Standards-aware email format validator, provider classifier, username rule validator, and bulk CSV analysis platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
